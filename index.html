@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e91e63" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <title>宅建 令和7年度 過去問</title>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>宅建 過去問</h1>
+      <p>令和7年度（2025年度）</p>
+    </div>
+    <button id="resetStats" class="ghost">記録リセット</button>
+  </header>
+
+  <main>
+    <section class="card controls">
+      <label>出題モード
+        <select id="mode">
+          <option value="random50">50問ランダム</option>
+          <option value="category">分野別</option>
+          <option value="mistakes">間違えた問題だけ</option>
+          <option value="all">全問順番</option>
+        </select>
+      </label>
+      <label id="categoryWrap">分野
+        <select id="category"></select>
+      </label>
+      <button id="start">開始</button>
+    </section>
+
+    <section class="stats card">
+      <div><strong id="totalAnswered">0</strong><span>回答数</span></div>
+      <div><strong id="correctRate">0%</strong><span>正答率</span></div>
+      <div><strong id="mistakeCount">0</strong><span>復習問題</span></div>
+    </section>
+
+    <section id="quiz" class="card hidden">
+      <div class="progress"><span id="progressText"></span><span id="categoryText"></span></div>
+      <h2 id="questionTitle"></h2>
+      <p id="questionText"></p>
+      <div id="choices"></div>
+      <div id="result" class="hidden"></div>
+      <div id="explanation" class="hidden"></div>
+      <div class="nav">
+        <button id="prev" class="ghost">前へ</button>
+        <button id="next">次へ</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
